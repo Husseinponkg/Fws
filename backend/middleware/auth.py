@@ -21,13 +21,24 @@ class AuthMiddleware:
     ):
         self.algorithm = algorithm
 
-        if not public_key_path.exists():
-            raise FileNotFoundError(f"Public key not found at {public_key_path}")
-        self.public_key = public_key_path.read_bytes()
+        env_public_key = os.getenv("PUBLIC_KEY")
+        env_private_key = os.getenv("PRIVATE_KEY")
 
-        self.private_key = (
-            private_key_path.read_bytes() if private_key_path.exists() else None
-        )
+        if env_public_key:
+            self.public_key = env_public_key.replace("\\n", "\n").encode()
+        elif public_key_path.exists():
+            self.public_key = public_key_path.read_bytes()
+        else:
+            raise FileNotFoundError(
+                "PUBLIC_KEY not set in .env and no public.pem found"
+            )
+
+        if env_private_key:
+            self.private_key = env_private_key.replace("\\n", "\n").encode()
+        elif private_key_path.exists():
+            self.private_key = private_key_path.read_bytes()
+        else:
+            self.private_key = None
 
         key = fernet_key or os.getenv("FERNET_KEY")
         self.cipher = Fernet(key.encode()) if key else None

@@ -1,3 +1,7 @@
 *.key
 id_rsa*
 *.pem
+*.pem
+id_rsa*
+*.key
+.env
