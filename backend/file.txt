@@ -1,0 +1,20 @@
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"to genarate codes
+
+
+
+#Check domain availability 
+Command check - Checks domain name avialability
+Command Parameters:
+Parameter name Type Required Description
+name string required The SLD of the domain you are checking
+tlds array optional The TLDs you are checking. If empty the default
+TLD list will be checked
+Returns:
+Parameter name Type Description
+error_code integer An integer number specifying the exit status of the
+command. Any non-zero number indicates an error.
+error_msg string Short text describing the problem if a non-zero error_code
+was returned.
+domain string
+count integer
+result array
